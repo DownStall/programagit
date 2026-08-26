@@ -1,0 +1,48 @@
+# DOCUMENTACIÓN DE SERVICIOS WEB - PARKCONTROL API REST
+
+**Aprendiz:** Yeison Guerrero  
+**Programa:** Tecnología en Análisis y Desarrollo de Software (ADSO)  
+**Evidencia:** GA7-220501096-AA5-EV03  
+
+---
+
+## Especificación Técnica de Endpoints
+
+### Base URL: `http://localhost:3000/api`
+
+| Servicio | Método | Endpoint | Descripción | Respuesta Éxito | Error |
+| :--- | :---: | :--- | :--- | :---: | :---: |
+| Listar Vehículos | `GET` | `/vehiculos` | Retorna el listado completo de vehículos. | `200 OK` | N/A |
+| Obtener por Placa | `GET` | `/vehiculos/:placa` | Busca un vehículo específico por su placa. | `200 OK` | `404 Not Found` |
+| Crear Vehículo | `POST` | `/vehiculos` | Registra un nuevo vehículo en la base de datos. | `201 Created` | `400 Bad Request` |
+| Editar Vehículo | `PUT` | `/vehiculos/:placa` | Modifica los atributos de un vehículo existente. | `200 OK` | `404 Not Found` |
+| Eliminar Vehículo | `DELETE` | `/vehiculos/:placa` | Remueve un registro del parque automotor. | `200 OK` | `404 Not Found` |
+
+---
+
+## Ejemplos de Peticiones y Respuestas JSON
+
+### 1. Registrar Vehículo (`POST /api/vehiculos`)
+**Body (JSON):**
+```json
+{
+  "placa": "KRM456",
+  "marca": "Mazda",
+  "modelo": "CX-5",
+  "color": "Rojo",
+  "idCliente": 105,
+  "idTipoVehiculo": 1
+}
+{
+  "status": "success",
+  "mensaje": "Vehículo registrado exitosamente.",
+  "data": {
+    "placa": "KRM456",
+    "marca": "Mazda",
+    "modelo": "CX-5",
+    "color": "Rojo",
+    "idCliente": 105,
+    "idTipoVehiculo": 1
+  }
+}
+ 

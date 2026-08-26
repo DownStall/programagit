@@ -1,7 +1,7 @@
 /**
- * Servicio Web API REST - ParkControl
- * Evidencia: GA7-220501096-AA5-EV01
- * Descripción: Endpoints para registro e inicio de sesión de usuarios.
+ * SERVICIO WEB API REST - PARKCONTROL
+ * Evidencia: GA7-220501096-AA5-EV03
+ * Descripción: Módulo completo de gestión de vehículos (CRUD) para el proyecto formativo.
  */
 
 const express = require('express');
@@ -10,83 +10,149 @@ const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middlewares para lectura de datos en formato JSON y peticiones de origen cruzado
+// Middlewares
 app.use(cors());
 app.use(express.json());
 
-// Estructura de almacenamiento en memoria para usuarios
-const usuariosBD = [];
+// Base de datos simulada en memoria para el módulo de Vehículos
+let vehiculosBD = [
+  { placa: 'ABC123', marca: 'Toyota', modelo: 'Corolla', color: 'Gris', idCliente: 101, idTipoVehiculo: 1 },
+  { placa: 'XYZ789', marca: 'Yamaha', modelo: 'FZ25', color: 'Negro', idCliente: 102, idTipoVehiculo: 2 }
+];
 
 /**
- * Servicio Web: Registro de Usuarios
- * Método: POST /api/auth/register
- * Recibe: { "usuario": "...", "password": "..." }
+ * 1. OBTENER TODOS LOS VEHÍCULOS
+ * GET /api/vehiculos
  */
-app.post('/api/auth/register', (req, res) => {
-  const { usuario, password } = req.body;
-
-  // Validar presencia de credenciales
-  if (!usuario || !password) {
-    return res.status(400).json({
-      status: 'error',
-      mensaje: 'El usuario y la contraseña son campos requeridos.'
-    });
-  }
-
-  // Comprobar si el usuario ya existe
-  const usuarioExistente = usuariosBD.find(u => u.usuario === usuario);
-  if (usuarioExistente) {
-    return res.status(400).json({
-      status: 'error',
-      mensaje: 'El usuario ya existe en el sistema.'
-    });
-  }
-
-  // Almacenar nuevo registro
-  usuariosBD.push({ usuario, password });
-
-  return res.status(201).json({
+app.get('/api/vehiculos', (req, res) => {
+  return res.status(200).json({
     status: 'success',
-    mensaje: 'Usuario registrado exitosamente.'
+    total: vehiculosBD.length,
+    data: vehiculosBD
   });
 });
 
 /**
- * Servicio Web: Inicio de Sesión / Autenticación
- * Método: POST /api/auth/login
- * Recibe: { "usuario": "...", "password": "..." }
+ * 2. OBTENER UN VEHÍCULO POR PLACA
+ * GET /api/vehiculos/:placa
  */
-app.post('/api/auth/login', (req, res) => {
-  const { usuario, password } = req.body;
+app.get('/api/vehiculos/:placa', (req, res) => {
+  const { placa } = req.params;
+  const vehiculo = vehiculosBD.find(v => v.placa.toUpperCase() === placa.toUpperCase());
 
-  // Validar datos de entrada
-  if (!usuario || !password) {
-    return res.status(400).json({
+  if (!vehiculo) {
+    return res.status(404).json({
       status: 'error',
-      mensaje: 'Error en la autenticación'
+      mensaje: `No se encontró el vehículo con placa: ${placa}`
     });
   }
 
-  // Verificar coincidencia de credenciales
-  const credencialesValidas = usuariosBD.find(
-    u => u.usuario === usuario && u.password === password
-  );
-
-  // Respuesta de autenticación según resultado
-  if (credencialesValidas) {
-    return res.status(200).json({
-      status: 'success',
-      mensaje: 'Autenticación satisfactoria'
-    });
-  } else {
-    return res.status(401).json({
-      status: 'error',
-      mensaje: 'Error en la autenticación'
-    });
-  }
+  return res.status(200).json({
+    status: 'success',
+    data: vehiculo
+  });
 });
 
-// Iniciar servidor web
+/**
+ * 3. REGISTRAR UN NUEVO VEHÍCULO
+ * POST /api/vehiculos
+ */
+app.post('/api/vehiculos', (req, res) => {
+  const { placa, marca, modelo, color, idCliente, idTipoVehiculo } = req.body;
+
+  // Validación de campos obligatorios
+  if (!placa || !marca || !modelo || !color) {
+    return res.status(400).json({
+      status: 'error',
+      mensaje: 'Los campos placa, marca, modelo y color son obligatorios.'
+    });
+  }
+
+  // Verificar duplicados
+  const existe = vehiculosBD.find(v => v.placa.toUpperCase() === placa.toUpperCase());
+  if (existe) {
+    return res.status(400).json({
+      status: 'error',
+      mensaje: `El vehículo con placa ${placa} ya se encuentra registrado.`
+    });
+  }
+
+  const nuevoVehiculo = {
+    placa: placa.toUpperCase(),
+    marca,
+    modelo,
+    color,
+    idCliente: Number(idCliente) || 1,
+    idTipoVehiculo: Number(idTipoVehiculo) || 1
+  };
+
+  vehiculosBD.push(nuevoVehiculo);
+
+  return res.status(201).json({
+    status: 'success',
+    mensaje: 'Vehículo registrado exitosamente.',
+    data: nuevoVehiculo
+  });
+});
+
+/**
+ * 4. ACTUALIZAR UN VEHÍCULO EXISTENTE
+ * PUT /api/vehiculos/:placa
+ */
+app.put('/api/vehiculos/:placa', (req, res) => {
+  const { placa } = req.params;
+  const { marca, modelo, color, idCliente, idTipoVehiculo } = req.body;
+
+  const indice = vehiculosBD.findIndex(v => v.placa.toUpperCase() === placa.toUpperCase());
+
+  if (indice === -1) {
+    return res.status(404).json({
+      status: 'error',
+      mensaje: `No se encontró el vehículo con placa: ${placa}`
+    });
+  }
+
+  // Actualizar datos
+  vehiculosBD[indice] = {
+    ...vehiculosBD[indice],
+    marca: marca || vehiculosBD[indice].marca,
+    modelo: modelo || vehiculosBD[indice].modelo,
+    color: color || vehiculosBD[indice].color,
+    idCliente: idCliente ? Number(idCliente) : vehiculosBD[indice].idCliente,
+    idTipoVehiculo: idTipoVehiculo ? Number(idTipoVehiculo) : vehiculosBD[indice].idTipoVehiculo
+  };
+
+  return res.status(200).json({
+    status: 'success',
+    mensaje: 'Vehículo actualizado exitosamente.',
+    data: vehiculosBD[indice]
+  });
+});
+
+/**
+ * 5. ELIMINAR UN VEHÍCULO
+ * DELETE /api/vehiculos/:placa
+ */
+app.delete('/api/vehiculos/:placa', (req, res) => {
+  const { placa } = req.params;
+  const existe = vehiculosBD.find(v => v.placa.toUpperCase() === placa.toUpperCase());
+
+  if (!existe) {
+    return res.status(404).json({
+      status: 'error',
+      mensaje: `No se encontró el vehículo con placa: ${placa}`
+    });
+  }
+
+  vehiculosBD = vehiculosBD.filter(v => v.placa.toUpperCase() !== placa.toUpperCase());
+
+  return res.status(200).json({
+    status: 'success',
+    mensaje: `Vehículo con placa ${placa} eliminado del sistema.`
+  });
+});
+
+// Iniciar servidor
 app.listen(PORT, () => {
-  console.log(`Servicio Web corriendo en http://localhost:${PORT}`);
+  console.log(`API REST ParkControl activa en http://localhost:${PORT}`);
 });

@@ -1,7 +1,7 @@
 {
-  "name": "parkcontrol-auth-api",
+  "name": "parkcontrol-project-api",
   "version": "1.0.0",
-  "description": "Servicio Web API REST para Autenticación de Usuarios en ParkControl",
+  "description": "API REST Completa para el Sistema de Gestión de Parqueaderos ParkControl",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
