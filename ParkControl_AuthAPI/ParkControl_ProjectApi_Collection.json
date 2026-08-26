@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "ParkControl Project API - CRUD Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET Listar Vehiculos",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/vehiculos"
+      }
+    },
+    {
+      "name": "2. GET Vehiculo por Placa",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/vehiculos/ABC123"
+      }
+    },
+    {
+      "name": "3. POST Registrar Vehiculo",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"placa\": \"KRM456\",\n  \"marca\": \"Mazda\",\n  \"modelo\": \"CX-5\",\n  \"color\": \"Rojo\",\n  \"idCliente\": 105,\n  \"idTipoVehiculo\": 1\n}"
+        },
+        "url": "http://localhost:3000/api/vehiculos"
+      }
+    },
+    {
+      "name": "4. PUT Actualizar Vehiculo",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"color\": \"Negro\",\n  \"modelo\": \"2024\"\n}"
+        },
+        "url": "http://localhost:3000/api/vehiculos/KRM456"
+      }
+    },
+    {
+      "name": "5. DELETE Eliminar Vehiculo",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/vehiculos/KRM456"
+      }
+    }
+  ]
+}

@@ -1,22 +1,16 @@
 =====================================================================
-EVIDENCIA DE DESEMPEÑO: GA7-220501096-AA5-EV03
-Diseño y desarrollo de servicios web - proyecto
+EVIDENCIA DE PRODUCTO: GA7-220501096-AA5-EV04
+API del proyecto (Testing de APIs en Postman)
 =====================================================================
 
 APRENDIZ: Yeison Guerrero
 PROGRAMA: Tecnología en Análisis y Desarrollo de Software (ADSO)
-PROYECTO: ParkControl - API REST de Gestión de Vehículos
-
-TECNOLOGÍAS APLICADAS:
-- Entorno de Ejecución: Node.js
-- Framework Web: Express.js
-- Formato de Intercambio: JSON
-- Arquitectura: RESTful API
-- Control de Versiones: Git & GitHub
+PROYECTO: ParkControl - Testing de API REST del Proyecto
 
 ENLACE DEL REPOSITORIO DE CÓDIGO (GITHUB):
 https://github.com/DownStall/programagit.git
 
 RAMA ESPECÍFICA DE LA EVIDENCIA:
 project-api
+
 =====================================================================
