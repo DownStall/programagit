@@ -1,5 +1,5 @@
 import React from 'react';
-import { Vehiculo } from '../../types/vehiculo';
+import { Vehiculo } from '../types/vehiculo';
 
 interface Props {
   vehiculos: Vehiculo[];
